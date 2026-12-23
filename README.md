@@ -1,5 +1,7 @@
 # Filament Panel Customizer
 
+![Filament Panel Customizer](https://raw.githubusercontent.com/Abather/filament-panel-customizer/main/art/filament-panel-customizer-banner.jpg)
+
 Let users customize their own Filament panel from the user menu. Their choices are stored in the session.
 
 | Setting | What users choose |
