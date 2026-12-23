@@ -1,0 +1,55 @@
+{
+    "name": "abather/filament-panel-customizer",
+    "description": "Let users customize their Filament panel (language, navigation, theme, tables and modals) from the user menu, stored in the session.",
+    "keywords": ["laravel", "filament", "filament-plugin", "panel", "customization", "preferences"],
+    "license": "MIT",
+    "homepage": "https://github.com/abather/filament-panel-customizer",
+    "authors": [
+        {
+            "name": "Mohammed Aljuraysh",
+            "email": "m.abather@gmail.com",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "filament/filament": "^5.7",
+        "spatie/laravel-package-tools": "^1.16"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.27",
+        "orchestra/testbench": "^11.1",
+        "pestphp/pest": "^4.7",
+        "pestphp/pest-plugin-laravel": "^4.1",
+        "pestphp/pest-plugin-livewire": "^4.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Abather\\FilamentPanelCustomizer\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Abather\\FilamentPanelCustomizer\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/pest",
+        "format": "vendor/bin/pint"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Abather\\FilamentPanelCustomizer\\PanelCustomizerServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
