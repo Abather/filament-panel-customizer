@@ -25,7 +25,7 @@ class PanelCustomizerPlugin implements Plugin
     protected array $locales = [];
 
     /** @var non-empty-list<int|string> */
-    protected array $paginationPageOptions = [10, 25, 50, 100];
+    protected array $paginationPageOptions;
 
     /** @var non-empty-list<FiltersLayout> */
     protected array $filtersLayouts;
@@ -33,22 +33,30 @@ class PanelCustomizerPlugin implements Plugin
     /** @var array<string, mixed> */
     protected array $defaults = [];
 
-    protected string $sessionKey = 'filament_panel_customizer';
+    protected string $sessionKey;
 
-    protected bool $hasUserMenuItem = true;
+    protected bool $hasUserMenuItem;
 
-    protected bool $userMenuFollowsNavigation = false;
+    protected bool $userMenuFollowsNavigation;
 
     public function __construct()
     {
-        $this->settings = Setting::cases();
-        $this->filtersLayouts = [
-            FiltersLayout::Dropdown,
-            ...array_filter(
-                FiltersLayout::cases(),
-                fn (FiltersLayout $layout): bool => $layout !== FiltersLayout::Dropdown,
-            ),
-        ];
+        /** @var array<string, mixed> $config */
+        $config = config(static::ID, []);
+
+        $this->settings = array_values(array_filter(
+            Setting::cases(),
+            fn (Setting $setting): bool => $config['settings'][$setting->value] ?? true,
+        ));
+
+        $this
+            ->locales($config['locales'] ?? [])
+            ->paginationPageOptions($config['pagination_page_options'] ?? [10, 25, 50, 100])
+            ->filtersLayouts($config['filters_layouts'] ?? static::allFiltersLayouts())
+            ->defaults($config['defaults'] ?? [])
+            ->userMenuItem($config['user_menu_item'] ?? true)
+            ->userMenuFollowsNavigation($config['user_menu_follows_navigation'] ?? false)
+            ->sessionKey($config['session_key'] ?? 'filament_panel_customizer');
     }
 
     public static function make(): static
@@ -123,7 +131,7 @@ class PanelCustomizerPlugin implements Plugin
     public function except(array $settings): static
     {
         $this->settings = array_filter(
-            Setting::cases(),
+            $this->settings,
             fn (Setting $setting): bool => ! in_array($setting, $settings, strict: true),
         );
 
@@ -247,5 +255,21 @@ class PanelCustomizerPlugin implements Plugin
         $this->userMenuFollowsNavigation = $condition;
 
         return $this;
+    }
+
+    /**
+     * Dropdown comes first, because the first layout is the fallback.
+     *
+     * @return non-empty-list<FiltersLayout>
+     */
+    protected static function allFiltersLayouts(): array
+    {
+        return [
+            FiltersLayout::Dropdown,
+            ...array_filter(
+                FiltersLayout::cases(),
+                fn (FiltersLayout $layout): bool => $layout !== FiltersLayout::Dropdown,
+            ),
+        ];
     }
 }

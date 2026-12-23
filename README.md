@@ -40,6 +40,27 @@ The language field only appears when you configure at least two locales.
 
 ## Configuration
 
+Publish the config file to set the defaults and options for all your panels:
+
+```bash
+php artisan vendor:publish --tag=filament-panel-customizer-config
+```
+
+| Key | What it controls | Default |
+| --- | --- | --- |
+| `settings` | Which settings users can change | all |
+| `defaults` | What users see until they save their own choices | Filament's own look |
+| `locales` | Languages to choose from | none |
+| `pagination_page_options` | Records per page options | `[10, 25, 50, 100]` |
+| `filters_layouts` | Filters layouts to choose from | all |
+| `user_menu_item` | Add the settings button to the user menu | `true` |
+| `user_menu_follows_navigation` | User menu in the topbar with top navigation, in the sidebar otherwise | `false` |
+| `session_key` | Where choices are stored in the session | `filament_panel_customizer` |
+
+### Per panel
+
+Every option can also be set on the plugin, which overrides the config file for that panel:
+
 ```php
 use Abather\FilamentPanelCustomizer\Enums\NavigationPosition;
 use Abather\FilamentPanelCustomizer\Enums\Setting;
@@ -54,10 +75,12 @@ PanelCustomizerPlugin::make()
         'filters_layout' => FiltersLayout::AboveContentCollapsible,
         'modal_slide_over' => true,
     ])
-    ->except([Setting::ThemeMode])   // or ->only([...])
-    ->userMenuFollowsNavigation()    // user menu in the sidebar, or in the topbar with top navigation
-    ->sessionKey('admin_customizer') // panels share choices unless their keys differ
+    ->except([Setting::ThemeMode]) // or ->only([...])
+    ->userMenuFollowsNavigation()
+    ->sessionKey('admin_customizer')
 ```
+
+`defaults()` only replaces the keys you pass, and `except()` removes settings from those enabled in the config file.
 
 A setting that is not enabled is hidden from the form, and the plugin leaves that part of your panel alone.
 

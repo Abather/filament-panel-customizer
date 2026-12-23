@@ -18,6 +18,7 @@ class PanelCustomizerServiceProvider extends PackageServiceProvider
     {
         $package
             ->name('filament-panel-customizer')
+            ->hasConfigFile()
             ->hasTranslations();
     }
 
