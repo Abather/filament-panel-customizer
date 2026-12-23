@@ -12,7 +12,7 @@ Let users customize their own Filament panel from the user menu. Their choices a
 | `modal_slide_over` | Open actions as modals or slide-overs |
 | `slide_over_position` | Slide-over at the start or end of the screen |
 
-Requires PHP 8.3+ and Filament 5.7+. Translated into English and Arabic.
+Requires PHP 8.3+ and Filament 4.12+ or 5.7+. Translated into English and Arabic.
 
 ## Installation
 
