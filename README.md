@@ -2,6 +2,10 @@
 
 ![Filament Panel Customizer](https://raw.githubusercontent.com/Abather/filament-panel-customizer/main/art/filament-panel-customizer-banner.jpg)
 
+[![Latest version on Packagist](https://img.shields.io/packagist/v/abather/filament-panel-customizer.svg?style=flat-square)](https://packagist.org/packages/abather/filament-panel-customizer)
+[![Total downloads](https://img.shields.io/packagist/dt/abather/filament-panel-customizer.svg?style=flat-square)](https://packagist.org/packages/abather/filament-panel-customizer)
+[![Supported Filament versions](https://img.shields.io/badge/filament-4.12%2B%20%7C%205.7%2B-f59e0b.svg?style=flat-square)](https://filamentphp.com/plugins/abather-panel-customizer)
+
 Let users customize their own Filament panel from the user menu. Their choices are stored in the session.
 
 | Setting | What users choose |
