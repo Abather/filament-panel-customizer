@@ -117,6 +117,10 @@ php artisan vendor:publish --tag=filament-panel-customizer-translations
 composer test
 ```
 
+## Security
+
+Please report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md).
+
 ## License
 
 MIT. See [LICENSE.md](LICENSE.md).
